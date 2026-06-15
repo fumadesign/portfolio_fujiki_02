@@ -89,12 +89,15 @@
         <!-- <img class="rainbow_dots" src="./images/rainbow_img.png" alt="虹色のドット"> -->
         <div class="concept_inner">
           <h2 class="catch_copy">
-            着実な歩みで、カラフルな解決へ。<br />
-            一歩ずつ、想いを色に、確かな形に。
+            着実な歩みで、<br class="sp-only" />カラフルな解決へ。<br />
+            一歩ずつ、<br class="sp-only" />想いを色に、<br class="sp-only" />確かな形に。
           </h2>
 
           <p class="concept_txt">
-            「お客さまを集めたい」「新しくサービスを始めたい」「リピートにつなげたい」。そんなあなたのお悩みを色彩豊かに解決したい。聞かせていただいたお話を丁寧に確実にかみ砕き、適切な配色で解決に導きます。
+            「お客さまを集めたい」<br class="sp-only" />「新しくサービスを始めたい」<br class="sp-only" />「リピートにつなげたい」。<br
+              class="sp-only" />そんな<span class="gray">あなたのお悩み</span>を<br class="sp-only" /><span class="rainbow">
+              色彩豊かに解決したい。</span><br class="sp-only" />聞かせていただいたお話を<br class="sp-only" />丁寧に確実にかみ砕き、<br
+              class="sp-only" />適切な配色で解決に導きます。
           </p>
 
           <div class="PC_btn_concept">
@@ -115,7 +118,6 @@
             </span>
             <span class="head_ja">「ふま」ってどんな人？</span>
           </h3>
-
           <p class="about_me_txt">
             「ふま」です。藤木 愛実（ふじき
             まなみ）の頭文字をつなげた「ふま」です。<br />
@@ -124,9 +126,11 @@
             16タイプ診断はISFJ（擁護者）。真面目な性格で勉強家。周りへの気遣いを忘れず、縁の下の力持ちとして誰かのサポートに回ることが得意です。
           </p>
         </div>
-        <div>
+
+        <picture>
+          <source srcset="./images/SP_profile_img.jpg" media="(max-width:768px)" />
           <img class="profile_pic" src="./images/PC_profile_img.jpg" alt="プロフィール写真" />
-        </div>
+        </picture>
       </div>
 
       <div class="PC_btn_aboutme">
@@ -322,34 +326,58 @@
   </div>
 
   <!--フッター部分-->
-  <footer>
-    <section id="footer">
-      <div class="footer_inner">
-        <h5 class="footer-logo">
-          <a href="./index.html">
-            <img src="./images/logo_icon.svg" alt="fuma design logo" />
-          </a>
-        </h5>
-        <div class="footer_main">
-          <nav class="footer-nav">
-            <ul>
-              <li><a href="index.html">HOME</a></li>
-              <li><a href="#CONCEPT">CONCEPT</a></li>
-              <li><a href="#ABOUT_ME">ABOUT ME</a></li>
-              <li><a href="#WORKS">WORKS</a></li>
-              <li><a href="#WORK_FLOW">WORK FLOW</a></li>
-              <li><a href="#CONTACT">CONTACT</a></li>
-            </ul>
-          </nav>
-          <p><small>&copy; 2026 fuma design</small></p>
-        </div>
+  <footer id="footer">
+    <div class="footer_inner">
+      <h5 class="footer-logo">
+        <a href="./index.html">
+          <img src="./images/logo_icon.svg" alt="fuma design logo">
+        </a>
+      </h5>
+      <div class="footer_main">
+        <nav class="footer-nav">
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="concept.html">CONCEPT</a></li>
+            <li><a href="about_me.html">ABOUT ME</a></li>
+            <li><a href="all_works.html">WORKS</a></li>
+            <li><a href="#WORK_FLOW">WORK FLOW</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </nav>
+        <p><small>&copy; 2026 fuma design</small></p>
       </div>
-
-      <div class="to_Top_btn">
-        <a href="#header">
-          <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
-      </div>
-    </section>
+    </div>
+    <div class="to_Top_btn">
+      <a href="#header">
+        <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
+    </div>
+    <!-- SP版でのみ表示するフッター 
+        <section class="footer_SP">
+            <div class="footer_inner">
+                <h5 class="footer-logo">
+                    <a href="./index.html">
+                        <img src="./images/logo_icon.svg" alt="fuma design logo">
+                    </a>
+                </h5>
+                <div class="footer_main">
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">HOME</a></li>
+                            <li><a href="concept.html">CONCEPT</a></li>
+                            <li><a href="about_me.html">ABOUT ME</a></li>
+                            <li><a href="all_works.html">WORKS</a></li>
+                            <li><a href="#WORK_FLOW">WORK FLOW</a></li>
+                            <li><a href="contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                    <p><small>&copy; 2026 fuma design</small></p>
+                </div>
+                <div class="to_Top_btn">
+                    <a href="#header">
+                        <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
+                </div>
+            </div>
+        </section>-->
   </footer>
   <!-- 4/11講義5でjQueryを追記。SP版ハンバーガークリックでnav liが開いて閉じる設定に。-->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>

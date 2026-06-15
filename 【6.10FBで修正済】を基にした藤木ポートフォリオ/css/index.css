@@ -47,6 +47,7 @@ img {
   z-index: 1;
   position: relative;
   transition: 0.3s;
+  font-size:16px;
 }
 .PC_btn::before,
 .PC_btn::after {
@@ -69,6 +70,7 @@ img {
   border-radius: 160px;
   background: #fff;
   z-index: -1;
+  border: none;
 }
 .PC_btn:hover::before {
   content: "";
@@ -76,8 +78,9 @@ img {
   width: 338px;
   height: 58px;
   border-radius: 160px;
-  background: linear-gradient(to right, #7f7fff, #7fff7f);
+  background: linear-gradient(90deg,rgba(248, 174, 206, .4) 0%, rgba(252, 200, 171, .4) 25%, rgba(255, 249, 179, .4) 50%, rgba(211, 235, 164, .4) 75%, rgba(169, 205, 242, .4) 100%);
   z-index: -1;
+  border: none;
 }
 .PC_btn:hover::after {
   content: "";
@@ -97,8 +100,7 @@ img {
 /* .PC_btn:hover{  
     box-shadow: inset 0px 0px 0px 4px red;
 } */
-
-.PC_btn_contact_center {
+  .PC_btn_contact_center {
   display: flex;
   justify-content: center;
   margin: 160px auto 200px;
@@ -128,6 +130,82 @@ img {
 .logo {
   width: 160px;
 }
+
+/* ナビリストの基本設定 */
+.header-nav ul li a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #3a3a3a; /* 元の文字色 */
+  transition: color 0.3s;
+}
+
+/* 1. 通常時は元のテキストを表示し、ホバー時は元のテキストを透明にする */
+.header-nav ul li a:hover {
+    color: transparent; 
+}
+
+/* 2. 擬似要素で日本語の文字をあらかじめ重ねておく（通常時は非表示） */
+.header-nav ul li a::before {
+  content: var(--japan-text); 
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #3a3a3a; /* 日本語になった時の文字色 */
+    opacity: 0;  /* 通常時は見えないようにする */
+    transition: opacity 0.3s;
+    pointer-events: none; /* マウス反応を邪魔しない */
+    white-space: nowrap; 
+}
+
+/* 3. 擬似要素でマーカー線を作っておく（通常時は横幅0） */
+.header-nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px; /* 文字の下からの距離 */
+    left: 0;
+    width: 0;     /* 通常時は線を表示しない */
+    height: 4px;  /* マーカー線の太さ */
+    transition: width 0.3s;
+}
+
+.header-nav ul li:first-child a::after {
+  background-color: #F8AECE; 
+}
+.header-nav ul li:nth-child(2) a::after {
+  background-color:#FCC2A2; 
+}
+.header-nav ul li:nth-child(3) a::after {
+  background-color:#FFF9B3;
+}
+.header-nav ul li:nth-child(4) a::after {
+  background-color:#D3EBA4; 
+}
+.header-nav ul li:nth-child(5) a::after {
+  background-color:#A9CDF2;
+}
+.header-nav ul li:nth-child(6) a::after {
+  background:linear-gradient(90deg,rgba(248, 174, 206, .4) 0%, rgba(252, 200, 171, .4) 25%, rgba(255, 249, 179, .4) 50%, rgba(211, 235, 164, .4) 75%, rgba(169, 205, 242, .4) 100%);
+}
+/* --- ホバー（マウスが乗った時）の動き --- */
+
+/* 「ホーム」の文字を表示する */
+.header-nav ul li a:hover::before {
+    opacity: 1;
+}
+
+/* 赤いマーカー線を左から右へシャッと伸ばす */
+.header-nav ul li a:hover::after {
+    width: 100%;
+}
+
+.header-nav ul li:nth-child(1) a { --japan-text: "ホーム"; }
+.header-nav ul li:nth-child(2) a { --japan-text: "コンセプト"; }
+.header-nav ul li:nth-child(3) a { --japan-text: "私について"; }
+.header-nav ul li:nth-child(4) a { --japan-text: "制作実績"; }
+.header-nav ul li:nth-child(5) a { --japan-text: "制作までの流れ"; }
+.header-nav ul li:nth-child(6) a { --japan-text: "お問い合わせ"; }
 
 /* PC版ではハンバーガー、SP版navを非表示にする */
 .hamburger,
@@ -238,11 +316,6 @@ img {
   margin: 208px auto 200px;
   text-align: center;
 }
-.concept_sec {
-  background-image: url(../images/rainbow_img.png);
-  background-repeat: no-repeat;
-  margin: 0 auto;
-}
 
 .catch_copy {
   font-size: 64px;
@@ -251,6 +324,9 @@ img {
   font-weight: 600;
   position: relative;
 }
+.sp-only{
+    display: none;
+}
 
 .catch_copy::before {
   content: url(../images/rainbow_img.png);
@@ -258,6 +334,31 @@ img {
   left: 50%;
   transform: translateX(-50%);
   top: -120px;
+}
+
+.gray,.rainbow {
+    background-repeat: no-repeat; 
+  /* 初期状態はマーカーの横幅を0%にして隠しておく */
+    background-size: 0% 100%; 
+  /* アニメーションの設定（2秒かけて滑らかに変化） */
+    animation: draw-marker 2s ease-in-out forwards;
+}
+
+.gray {/* 蛍光ペンの見た目を作る（上側60%を透明、下側40%を赤に） */
+    background-image: linear-gradient(transparent 40%, rgba(217, 217, 217, 0.5) 60%);
+}
+
+.rainbow{
+    background-image: linear-gradient(90deg, rgba(248, 174, 206, .4) 0%, rgba(252, 200, 171, .4) 25%, rgba(255, 249, 179, .4) 50%, rgba(211, 235, 164, .4) 75%, rgba(169, 205, 242, .4) 100%);
+}
+/* マーカーが左から右へ伸びる動き */
+@keyframes draw-marker {
+    0% {
+    background-size: 0% 100%;
+    }
+    100% {
+    background-size: 100% 100%;
+    }
 }
 
 .concept_txt {
@@ -419,6 +520,7 @@ img {
 
 /* CONTACTセクション */
 #CONTACT {
+  margin-top: 160px;
   margin-left: 160px;
   background-image: url(../images/background_snail.svg);
   background-repeat: no-repeat;
@@ -488,40 +590,236 @@ img {
     width: 120px;
 }
 
-/* 飛び先ページ見出し */
-.head-container {
-    display:block;
-    width: 100%;
-    height: 168px;
-    border-radius: 0px 0px 100px 0px;
-    background-color: #f9f9f9;
-    padding-top: 45px;
-    padding-bottom: 63px;
-    padding-left:32px;
+body{
+  width: 100%;
 }
 
-.head-container h2 {
-    background-image: url(../images/heading_rainbow_img_SP.png);
-    background-repeat: no-repeat;
-    width: 70%;
-    padding: 0px 0px 30px 40px;
+.head_ja {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 40px;
 }
 
-.head-title .en {
-font-size: 16px;
-margin-bottom: 16px;
+/* SP_CONCEPTセクション */
+#CONCEPT {
+  width:100%;
+  margin-bottom: 104px;
 }
 
-.head-title .ja {
-font-size: 24px;
-font-weight: 600;
+.catch_copy {
+  font-size: 30px;
+  line-height: 1.5;
+  padding-bottom: 72px;
+  font-weight: 600;
+  position: relative;
+}
+.sp-only{
+    display: block;
 }
 
+.catch_copy::before {
+  content: url(../images/rainbow_img_SP.png);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /*画面左から半分の位置*/
+  top: -120px;
+}
 
+.concept_txt{
+  font-size:16px;
+  width: 100%;
+  text-align: center;
+}
 
+.PC_btn_concept {
+  display: flex;
+  justify-content: center;
+  margin: 80px auto 0px;
+}
 
+/* SP_リンクボタン */
+.PC_btn {
+  background-color: #fff;
+  display: flex;
+  width: 280px;
+  height: 48px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 160px;
+  border: 1px solid #3a3a3a;
+  z-index: 1;
+  position: relative;
+  transition: 0.3s;
+  font-size:14px;
+}
+.PC_btn::before,
+.PC_btn::after {
+  transition: 0.3s;
+}
+.PC_btn::before {
+  content: "";
+  position: absolute;
+  width: 282px;
+  height: 50px;
+  border-radius: 160px;
+  background: #3a3a3a;
+  z-index: -1;
+}
+.PC_btn::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 48px;
+  border-radius: 160px;
+  background: #fff;
+  z-index: -1;
+  border: none;
+}
+.PC_btn:hover::before {
+  content: "";
+  position: absolute;
+  width: 282px;
+  height: 50px;
+  border-radius: 160px;
+  background: linear-gradient(90deg,rgba(248, 174, 206, .4) 0%, rgba(252, 200, 171, .4) 25%, rgba(255, 249, 179, .4) 50%, rgba(211, 235, 164, .4) 75%, rgba(169, 205, 242, .4) 100%);
+  z-index: -1;
+  border: none;
+}
+.PC_btn:hover::after {
+  content: "";
+  position: absolute;
+  width: 274px;
+  height: 42px;
+  border-radius: 160px;
+  background: #fff;
+  z-index: -1;
+}
+/* .PC_btn:hover {
+  border: none;
+  width: 338px;
+  height: 58px;
+} */
 
+/* .PC_btn:hover{  
+    box-shadow: inset 0px 0px 0px 4px red;
+} */
+  .PC_btn_contact_center {
+  display: flex;
+  justify-content: center;
+  margin: 160px auto 200px;
+}
 
+.PC_btn_contact_center:hover {
+  box-shadow: inset 0px 0px 0px 4px red;
+}
+
+/* SP_ABOUT_MEセクション */
+#ABOUT_ME {
+  width: 100%;
+  padding: 80px 0 104px 0;
+  background-color: #fff9ae;
+  border-radius: 0px 100px 0px 0px;
+}
+
+.about_me_txt {
+  font-size: 14px;
+  line-height: 2;
+  width: 100%;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.about_me_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.profile_pic {
+  border-radius: 16px;
+}
+
+.PC_btn_aboutme {
+  display: flex;
+  justify-content: center;
+  margin: 48px auto 0px;
+}
+
+/* SP_WORKFLOWセクション */
+.work_flow_imgs{
+  display: none;
+}
+
+/* SP_CONTACTセクション */
+#CONTACT {
+  width: 100%;
+  margin: 104px auto;
+  padding-left: 10%;
+  padding-right: 10%;
+  background-image: url(../images/background_snail.svg);
+  background-repeat: no-repeat;
+}
+
+#CONTACT p {
+  margin-bottom: 32px;
+  line-height: 2;
+}
+
+#CONTACT .PC_btn {
+  margin: 128px auto 200px;
+}
+
+.conctact_innerwrap {
+  width: 100%;
+}
+
+/* フッターセクション */
+#footer{
+    width:100%;
+    padding: 48px 30px 87px;
+    background-color: #F9F9F9;
+    position: relative;
+    border-radius:0px;
+}
+.footer_inner{
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo{
+    width: 120px;
+    margin:0 auto 72px;
+    align-items: center;
+}
+
+.footer_main{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.footer-nav{
+    padding-top: 40px;
+    margin-bottom:40px;
+    border-top:1px solid #D9D9D9;
+}
+
+.footer_main>p{
+    text-align: center;
+}
+
+.footer-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-size:22px;
+}
+
+.to_Top_btn{
+    position: absolute;
+    right: 30px;
+    top: 35%;
+}
 
 
 

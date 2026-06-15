@@ -82,7 +82,7 @@
         </nav>
     </header>
     <!-- 全ページ共通見出しセクション -->
-    <secion class="head">
+    <section class="head">
         <div class="head-container">
             <h2 class="head-title">
                 <div class="en">Banner</div>
@@ -90,22 +90,25 @@
                 </div>
             </h2>
         </div>
-    </secion>
+    </section>
 
     <!-- mainの制作実績紹介セクション -->
     <main>
         <section class="works">
             <div class="works_imgs">
-                <div class="works_imgs_contents">
+                <div class="works_imgs_contents_twocolumns">
                     <img class="SPmockup" src="./images/works/burger_gorgeous_SPmockup.png"
-                        alt="アイスクリームバナーポップバージョンモックアップ">
-                    <img class="banner" src="./images/works/banner_dxburger_01_square.jpg" alt="アイスクリームバナー高級バージョン">
-                    <img class="banner" src="./images/works/banner_dxburger_01_rectangle.jpg" alt="アイスクリームバナーポップバージョン">
+                        alt="デラックスバーガーバナー高級バージョンモックアップ">
+                    <img class="banner" src="./images/works/banner_dxburger_01_square.jpg" alt="デラックスバーガーバナー高級正方形バージョン">
+                    <img class="banner" src="./images/works/banner_dxburger_01_rectangle.jpg"
+                        alt="デラックスバーガーバナー高級長方形バージョン">
                 </div>
-                <div class="works_imgs_contents">
-                    <img class="SPmockup" src="./images/works/burger_pop_SPmockup.png" alt="アイスクリームバナーポップバージョンモックアップ">
-                    <img class="banner" src="./images/works/banner_dxburger_02_square.jpg" alt="アイスクリームバナー高級バージョン">
-                    <img class="banner" src="./images/works/banner_dxburger_02_rectangle.jpg" alt="アイスクリームバナーポップバージョン">
+                <div class="works_imgs_contents_twocolumns">
+                    <img class="SPmockup" src="./images/works/burger_pop_SPmockup.png" alt="デラックスバーガーバナーポップバージョンモックアップ">
+                    <img class="banner" src="./images/works/banner_dxburger_02_square.jpg"
+                        alt="デラックスバーガーバナーポップ正方形バージョン">
+                    <img class="banner" src="./images/works/banner_dxburger_02_rectangle.jpg"
+                        alt="デラックスバーガーバナーポップ長方形バージョン">
                 </div>
             </div>
             <div class="works_description">
@@ -144,8 +147,33 @@
 
 
     <!--フッター部分-->
-    <footer>
-        <section id="footer">
+    <footer id="footer">
+        <div class="footer_inner">
+            <h5 class="footer-logo">
+                <a href="./index.html">
+                    <img src="./images/logo_icon.svg" alt="fuma design logo">
+                </a>
+            </h5>
+            <div class="footer_main">
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="concept.html">CONCEPT</a></li>
+                        <li><a href="about_me.html">ABOUT ME</a></li>
+                        <li><a href="all_works.html">WORKS</a></li>
+                        <li><a href="#WORK_FLOW">WORK FLOW</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+                <p><small>&copy; 2026 fuma design</small></p>
+            </div>
+        </div>
+        <div class="to_Top_btn">
+            <a href="#header">
+                <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
+        </div>
+        <!-- SP版でのみ表示するフッター 
+        <section class="footer_SP">
             <div class="footer_inner">
                 <h5 class="footer-logo">
                     <a href="./index.html">
@@ -165,14 +193,12 @@
                     </nav>
                     <p><small>&copy; 2026 fuma design</small></p>
                 </div>
+                <div class="to_Top_btn">
+                    <a href="#header">
+                        <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
+                </div>
             </div>
-
-            <div class="to_Top_btn">
-                <a href="#header">
-                    <img src="./images/PC_toTOP_btn.png" alt="トップへ戻るボタン" /></a>
-
-            </div>
-        </section>
+        </section>-->
     </footer>
     <!-- 4/11講義5でjQueryを追記。SP版ハンバーガークリックでnav liが開いて閉じる設定に。-->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
